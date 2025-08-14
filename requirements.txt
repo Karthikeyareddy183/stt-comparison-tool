@@ -5,3 +5,7 @@ requests
 python-dotenv
 openai
 pydub
+sherpa-onnx
+numpy
+soundfile
+scipy
