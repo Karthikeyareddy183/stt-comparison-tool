@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STT Model Comparison Tool</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🎤 STT Model Comparison Tool</h1>
+        <p>
+          Compare transcription accuracy across different Speech-to-Text models
+        </p>
+      </header>
+
+      <div class="text-section">
+        <h2>📖 Read This Text</h2>
+        <div class="text-controls">
+          <button id="changeTextButton" class="change-text-btn">
+            🔄 Change Text
+          </button>
+        </div>
+        <div class="sample-text" id="sampleText">Loading sample text...</div>
+      </div>
+
+      <div class="recording-section">
+        <div class="recording-controls">
+          <button id="recordButton" class="record-btn">
+            <span class="btn-text">🎙️ Start Recording</span>
+          </button>
+          <div id="recordingStatus" class="status hidden">Recording...</div>
+          <div id="processingStatus" class="status hidden">Processing...</div>
+        </div>
+
+        <div class="audio-visualizer">
+          <canvas id="visualizer" width="400" height="100"></canvas>
+        </div>
+      </div>
+
+      <div class="results-section">
+        <h2>Transcription Results</h2>
+
+        <div class="model-results">
+          <div class="model-card" id="openai-card">
+            <div class="model-header">
+              <h3>🤖 OpenAI Whisper</h3>
+              <div class="model-stats">
+                <span class="processing-time" id="openai-time"></span>
+                <span class="accuracy-score" id="openai-accuracy"></span>
+              </div>
+            </div>
+            <div class="transcription-text" id="openai-text">
+              Ready to transcribe...
+            </div>
+          </div>
+
+          <div class="model-card" id="groq-card">
+            <div class="model-header">
+              <h3>🚀 Groq Whisper</h3>
+              <div class="model-stats">
+                <span class="processing-time" id="groq-time"></span>
+                <span class="accuracy-score" id="groq-accuracy"></span>
+              </div>
+            </div>
+            <div class="transcription-text" id="groq-text">
+              Ready to transcribe...
+            </div>
+          </div>
+
+          <div class="model-card" id="deepgram-card">
+            <div class="model-header">
+              <h3>🌊 Deepgram Nova-2</h3>
+              <div class="model-stats">
+                <span class="processing-time" id="deepgram-time"></span>
+                <span class="accuracy-score" id="deepgram-accuracy"></span>
+              </div>
+            </div>
+            <div class="transcription-text" id="deepgram-text">
+              Ready to transcribe...
+            </div>
+          </div>
+
+          <div class="model-card" id="sherpa-card">
+            <div class="model-header">
+              <h3>🦙 Sherpa ONNX</h3>
+              <div class="model-stats">
+                <span class="processing-time" id="sherpa-time"></span>
+                <span class="accuracy-score" id="sherpa-accuracy"></span>
+              </div>
+            </div>
+            <div class="transcription-text" id="sherpa-text">
+              Ready to transcribe...
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="comparison-section">
+        <h2>Performance Comparison</h2>
+        <div id="performanceChart">
+          <canvas id="chartCanvas" width="600" height="300"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>

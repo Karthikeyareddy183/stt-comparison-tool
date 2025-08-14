@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: stt-comparison-tool
+    env: python
+    buildCommand: "pip install -r requirements-full.txt && python setup_sherpa.py"
+    startCommand: "python app.py"
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: DEEPGRAM_API_KEY
+        sync: false

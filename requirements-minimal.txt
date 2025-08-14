@@ -1,0 +1,7 @@
+Flask
+groq
+deepgram-sdk
+requests
+python-dotenv
+openai
+pydub

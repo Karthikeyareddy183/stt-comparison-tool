@@ -1,0 +1,12 @@
+Flask
+groq
+deepgram-sdk
+requests
+python-dotenv
+openai
+mistralai
+sherpa-onnx
+numpy
+soundfile
+scipy
+pydub
