@@ -49,6 +49,7 @@ audio/*.m4a
 
 # Sherpa models (optional - can be downloaded)
 sherpa_models/
+pretrained_models/
 
 # IDE
 .vscode/
@@ -85,3 +86,16 @@ coverage.xml
 *.cover
 .hypothesis/
 .pytest_cache/
+
+# Project output files
+*.csv
+transcriptions*.csv
+
+# Test/experimental scripts (optional - uncomment to ignore)
+# app2.py
+# audio.py
+# audiowithtime.py
+# auto.py
+# deepgramtest.py
+# extract.py
+# test.py

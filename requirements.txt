@@ -1,6 +1,6 @@
 Flask
 groq
-deepgram-sdk
+deepgram-sdk>=4.0.0
 requests
 python-dotenv
 openai

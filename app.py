@@ -1,3 +1,4 @@
+
 import os
 import time
 import tempfile
@@ -105,14 +106,14 @@ def init_sherpa_onnx():
 
     try:
         # Try the new offline model first
-        model_dir = "sherpa_models/sherpa-onnx-zipformer-en-2023-04-01"
+        model_dir = "sherpa_models/sherpa-onnx-zipformer-gigaspeech-2023-12-12"
 
         if os.path.exists(model_dir):
             # Use the proper offline model
             recognizer = sherpa_onnx.OfflineRecognizer.from_transducer(
-                encoder=f"{model_dir}/encoder-epoch-99-avg-1.onnx",
-                decoder=f"{model_dir}/decoder-epoch-99-avg-1.onnx",
-                joiner=f"{model_dir}/joiner-epoch-99-avg-1.onnx",
+                encoder=f"{model_dir}/encoder-epoch-30-avg-1.onnx",
+                decoder=f"{model_dir}/decoder-epoch-30-avg-1.onnx",
+                joiner=f"{model_dir}/joiner-epoch-30-avg-1.onnx",
                 tokens=f"{model_dir}/tokens.txt",
             )
         else:
@@ -236,14 +237,31 @@ def transcribe():
         deepgram_client = DeepgramClient(os.environ.get("DEEPGRAM_API_KEY"))
         with open(audio_path, 'rb') as file:
             buffer_data = file.read()
+
+        # Use the new REST API (Deepgram SDK 4.0+)
         payload = {'buffer': buffer_data}
-        options = PrerecordedOptions(model="nova-2", smart_format=True)
-        deepgram_response = deepgram_client.listen.prerecorded.v(
+        options = PrerecordedOptions(
+            model="nova-2",
+            smart_format=True,
+            language="en"
+        )
+
+        # Updated API call
+        deepgram_response = deepgram_client.listen.rest.v(
             "1").transcribe_file(payload, options)
-        results['deepgram'] = deepgram_response['results']['channels'][0]['alternatives'][0]['transcript']
+
+        # Extract transcript (handle both old and new response formats)
+        try:
+            # New format (object attributes)
+            transcript = deepgram_response.results.channels[0].alternatives[0].transcript
+        except (AttributeError, TypeError):
+            # Old format (dictionary access)
+            transcript = deepgram_response['results']['channels'][0]['alternatives'][0]['transcript']
+
+        results['deepgram'] = transcript
         processing_times['deepgram'] = round(time.time() - start_time, 2)
-        accuracies['deepgram'] = calculate_accuracy(
-            original_text, results['deepgram'])
+        accuracies['deepgram'] = calculate_accuracy(original_text, transcript)
+
     except Exception as e:
         results['deepgram'] = f"Error: {str(e)}"
         processing_times['deepgram'] = 0
@@ -306,4 +324,6 @@ def transcribe():
 
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    port = int(os.environ.get('PORT', 5000))
+    debug = os.environ.get('FLASK_ENV') != 'production'
+    app.run(host='0.0.0.0', port=port, debug=debug)
